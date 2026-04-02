@@ -24,10 +24,11 @@ export async function apiRequest<T>(url: string, init: RequestInit = {}): Promis
 
     const response = await fetch(url, {
         ...init,
+        credentials: 'same-origin',
         headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            ...(needsBody ? { 'X-CSRF-TOKEN': csrfToken() } : {}),
+            'X-CSRF-TOKEN': csrfToken(),
             ...(init.headers ?? {}),
         },
     });
